@@ -1,0 +1,44 @@
+captainVersion: 5
+services:
+    $$cap_appname:
+        image: marqius/kern:$$cap_MARQIUS_KERN_VERSION
+        environment:
+            MARQIUS_LICENCE: $$cap_MARQIUS_KERN_LICENCE
+            KERN_GOTENBERG_VERSION: $$cap_KERN_GOTENBERG_VERSION
+        volumes:
+            - $$cap_appname-fonts:/tmp/marqius-kern-fonts
+        caproverExtra:
+            containerHttpPort: '3000'
+caproverOneClickApp:
+    displayName: Marqius Kern
+    isOfficial: true
+    description: Gotenberg-Compatible PDF API For HTML, Word, Excel, PowerPoint And Emails, From A 41 MB Image
+    documentation: https://marqius.com/gotenberg/guide/
+    instructions:
+        start: |-
+            Marqius Kern is the Gotenberg-compatible PDF server. Keep your Gotenberg code and change one line: it answers Gotenberg's API, 8.x and 9.x, on one server, with the same port, routes, `gotenberg` command and flags.
+
+            It turns HTML pages, web addresses, Markdown, Word, Excel and PowerPoint files and emails into PDFs, and merges, splits and stamps PDFs. A 41 MB image where Gotenberg 9.11.0's is 613 MB (compressed, as Docker Hub shows them), ready in 0.14 seconds, with no Chromium or LibreOffice inside.
+
+            Tested in public with Gotenberg's own test suites and the tests of 12 client libraries and apps: https://github.com/marqiushq/gotenberg-compatibility
+        end: |-
+            Marqius Kern is running at `http://$$cap_appname.$$cap_root_domain`. Open `/health` to check it, then point your Gotenberg client or app at that address.
+
+            Keep it private or protect it, as with any document server: in the app's **HTTP Settings**, turn on HTTP Basic Auth, or tick **Do not expose as web-app** and call it from your other apps at `http://srv-captain--$$cap_appname:3000`.
+
+            Personal projects, teaching and learning, and open-source projects are free with a Community key. A business needs a paid licence. Get a key and see the plans: https://marqius.com/licence/marqius-kern
+    variables:
+        - id: $$cap_MARQIUS_KERN_VERSION
+          label: Marqius Kern | Version
+          description: The image tag. latest follows every release; see the tags at https://hub.docker.com/r/marqius/kern/tags
+          defaultValue: 'latest'
+          validRegex: /.{1,}/
+        - id: $$cap_KERN_GOTENBERG_VERSION
+          label: Marqius Kern | Gotenberg Version Reported
+          description: What /version reports. 9.10.3 if your code was written for Gotenberg 9 (the .NET client 4 reads /version to choose its requests). Both APIs are answered either way.
+          defaultValue: '8.40.0'
+          validRegex: /^(8\.40\.0|9\.10\.3)$/
+        - id: $$cap_MARQIUS_KERN_LICENCE
+          label: Marqius Kern | Licence (Optional)
+          description: Your licence key, or leave empty. Without one the server works and logs that it has none. Free Community key at https://marqius.com/licence/marqius-kern
+          defaultValue: ''
